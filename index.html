@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>MIJU Logistics — гармония фрагментов. Сборные грузы авто из Китая</title>
+  <meta name="description"
+    content="Сборные грузы автотранспортом из Китая в РБ и РФ. Гармония фрагментов: авто, ж/д, море, авиа — каждый груз находит своё место.">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='12' fill='%230F1E3D'/><path d='M25 65 L50 25 L75 65 Z' fill='%23FF7A00'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --c-navy: #0F1E3D;
+      --c-navy-soft: #1B2A4A;
+      --c-blue: #1E4B8F;
+      --c-accent: #FF7A00;
+      --c-accent-dark: #CC6200;
+      --c-bg: #F5F7FA;
+      --c-white: #FFFFFF;
+      --c-text: #1A1F2E;
+      --c-text-muted: #5A6478;
+      --c-border: #E2E8F0;
+      --c-border-dark: rgba(255, 255, 255, .08);
+
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 30, 61, .06);
+      --shadow-md: 0 4px 16px rgba(15, 30, 61, .08);
+
+      --container: 1180px;
+      --gutter: 1rem;
+      --dur: .18s;
+    }
+
+    @media (min-width: 640px) {
+      :root {
+        --gutter: 1.5rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      :root {
+        --gutter: 2rem;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--c-text);
+      background: var(--c-bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      margin: 0;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    [id] {
+      scroll-margin-top: 5rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section {
+      padding-block: 4.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .section {
+        padding-block: 6rem;
+      }
+    }
+
+    .section--gray {
+      background: var(--c-bg);
+    }
+
+    .section--white {
+      background: var(--c-white);
+    }
+
+    .section--navy {
+      background: var(--c-navy);
+      color: var(--c-white);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section--navy::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      pointer-events: none;
+    }
+
+    .section--navy .container {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section__head {
+      max-width: 44rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .section__head--center {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+    .section__tag {
+      display: inline-block;
+      margin-bottom: .75rem;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+    }
+
+    .section__title {
+      font-size: 1.5rem;
+      color: var(--c-navy);
+    }
+
+    .section--navy .section__title {
+      color: var(--c-white);
+    }
+
+    @media (min-width: 640px) {
+      .section__title {
+        font-size: 1.875rem;
+      }
+    }
+
+    .section__lead {
+      margin-top: .75rem;
+      color: var(--c-text-muted);
+    }
+
+    .section--navy .section__lead {
+      color: rgba(255, 255, 255, .65);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .5rem;
+      padding: .75rem 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: .875rem;
+      font-weight: 600;
+      line-height: 1;
+      white-space: nowrap;
+      transition: background var(--dur), border-color var(--dur), color var(--dur);
+    }
+
+    .btn--accent {
+      background: var(--c-accent);
+      color: var(--c-white);
+    }
+
+    .btn--accent:hover {
+      background: var(--c-accent-dark);
+    }
+
+    .btn--outline {
+      background: transparent;
+      color: var(--c-white);
+      border-color: rgba(255, 255, 255, .3);
+    }
+
+    .btn--outline:hover {
+      border-color: var(--c-accent);
+      color: var(--c-accent);
+    }
+
+    .btn--sm {
+      padding: .5rem 1rem;
+      font-size: .8125rem;
+    }
+
+    .btn--block {
+      width: 100%;
+    }
+
+    .header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 50;
+      background: var(--c-navy);
+      border-bottom: 1px solid var(--c-border-dark);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .header__inner {
+        height: 4.5rem;
+      }
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: .375rem;
+    }
+
+    .logo__mark {
+      font-size: 1.125rem;
+      font-weight: 800;
+      color: var(--c-white);
+      letter-spacing: -.02em;
+    }
+
+    .logo__mark span {
+      color: var(--c-accent);
+    }
+
+    .logo__descr {
+      font-size: .625rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .45);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .header__nav {
+      display: none;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .header__nav {
+        display: flex;
+      }
+    }
+
+    .header__nav-link {
+      font-size: .8125rem;
+      color: rgba(255, 255, 255, .7);
+      transition: color var(--dur);
+    }
+
+    .header__nav-link:hover {
+      color: var(--c-white);
+    }
+
+    .header__actions {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    @media (min-width: 1024px) {
+      .header__actions {
+        display: flex;
+      }
+    }
+
+    .header__phone {
+      font-size: .8125rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .8);
+    }
+
+    .header__phone:hover {
+      color: var(--c-accent);
+    }
+
+    .header__burger {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--c-border-dark);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--c-white);
+    }
+
+    @media (min-width: 1024px) {
+      .header__burger {
+        display: none;
+      }
+    }
+
+    .header__mobile {
+      display: none;
+      border-top: 1px solid var(--c-border-dark);
+      padding: 1rem;
+    }
+
+    .header__mobile.is-open {
+      display: block;
+    }
+
+    .header__mobile-link {
+      display: block;
+      padding: .75rem 1rem;
+      border-radius: var(--radius-sm);
+      color: rgba(255, 255, 255, .85);
+      font-size: .875rem;
+    }
+
+    .header__mobile-link:hover {
+      background: rgba(255, 255, 255, .05);
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      padding-top: 7rem;
+      padding-bottom: 4rem;
+      background: var(--c-navy);
+      color: var(--c-white);
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .hero {
+        padding-top: 9rem;
+        padding-bottom: 6rem;
+      }
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.22;
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(15, 30, 61, .95) 0%, rgba(15, 30, 61, .78) 100%);
+    }
+
+    .hero__inner {
+      position: relative;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    @media (min-width: 1024px) {
+      .hero__inner {
+        grid-template-columns: 1.1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+    }
+
+    /* ===== Slogan ===== */
+    .slogan {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .slogan__icon {
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .slogan__text {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--c-accent);
+      line-height: 1.3;
+    }
+
+    @media (min-width: 640px) {
+      .slogan__text {
+        font-size: .8125rem;
+      }
+    }
+
+    .hero__title {
+      font-size: 1.75rem;
+      line-height: 1.15;
+      color: var(--c-white);
+    }
+
+    @media (min-width: 640px) {
+      .hero__title {
+        font-size: 2.25rem;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero__title {
+        font-size: 2.75rem;
+      }
+    }
+
+    .hero__title-accent {
+      color: var(--c-accent);
+    }
+
+    .hero__desc {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, .75);
+      max-width: 34rem;
+    }
+
+    .hero__note {
+      margin-top: 1rem;
+      padding-left: .875rem;
+      border-left: 2px solid var(--c-accent);
+      font-size: .8125rem;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, .6);
+      max-width: 32rem;
+    }
+
+    .hero__note strong {
+      color: rgba(255, 255, 255, .9);
+      font-weight: 600;
+    }
+
+    .hero__actions {
+      margin-top: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .hero__proof {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--c-border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem 2rem;
+    }
+
+    .hero__proof-item {
+      font-size: .8125rem;
+      color: rgba(255, 255, 255, .55);
+    }
+
+    .hero__proof-item strong {
+      color: var(--c-white);
+      font-weight: 600;
+    }
+
+    /* ===== SLIDER ===== */
+    .slider {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--c-navy-soft);
+      aspect-ratio: 4 / 3;
+      min-height: 320px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+    }
+
+    @media (min-width: 1024px) {
+      .slider {
+        aspect-ratio: 3 / 4;
+        min-height: 520px;
+      }
+    }
+
+    .slider__track {
+      position: absolute;
+      inset: 0;
+    }
+
+    .slider__slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .8s ease;
+      pointer-events: none;
+    }
+
+    .slider__slide.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slider__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .slider__slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 30, 61, .05) 0%, rgba(15, 30, 61, .35) 55%, rgba(15, 30, 61, .9) 100%);
+      pointer-events: none;
+    }
+
+    .slider__caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 1.5rem;
+      z-index: 2;
+    }
+
+    @media (min-width: 640px) {
+      .slider__caption {
+        padding: 2rem;
+      }
+    }
+
+    .slider__tag {
+      display: inline-block;
+      margin-bottom: .5rem;
+      padding: .1875rem .5rem;
+      background: var(--c-accent);
+      color: var(--c-white);
+      font-size: .625rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .slider__tag--rail {
+      background: #1E4B8F;
+    }
+
+    .slider__tag--sea {
+      background: #0F766E;
+    }
+
+    .slider__tag--air {
+      background: #7C3AED;
+    }
+
+    .slider__title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--c-white);
+      line-height: 1.25;
+    }
+
+    .slider__text {
+      margin-top: .375rem;
+      font-size: .8125rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, .75);
+      max-width: 28rem;
+    }
+
+    .slider__dots {
+      position: absolute;
+      right: 1rem;
+      bottom: 1.25rem;
+      z-index: 3;
+      display: flex;
+      gap: .375rem;
+    }
+
+    .slider__dot {
+      width: .75rem;
+      height: .75rem;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, .35);
+      transition: background var(--dur), transform var(--dur);
+      padding: 0;
+    }
+
+    .slider__dot.is-active {
+      background: var(--c-accent);
+      transform: scale(1.25);
+    }
+
+    .slider__arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 2.25rem;
+      height: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .2);
+      background: rgba(15, 30, 61, .4);
+      color: #fff;
+      backdrop-filter: blur(4px);
+      transition: background var(--dur), border-color var(--dur);
+    }
+
+    .slider__arrow:hover {
+      background: rgba(15, 30, 61, .7);
+      border-color: var(--c-accent);
+    }
+
+    .slider__arrow--prev {
+      left: .75rem;
+    }
+
+    .slider__arrow--next {
+      right: .75rem;
+    }
+
+    .slider__arrow svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    /* ===== ABOUT ===== */
+    .about {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .about {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+    }
+
+    .about__text p {
+      margin-top: 1rem;
+      font-size: .9375rem;
+      line-height: 1.7;
+      color: var(--c-text-muted);
+    }
+
+    .about__text p:first-of-type {
+      margin-top: 0;
+    }
+
+    .about__text p strong {
+      color: var(--c-navy);
+      font-weight: 600;
+    }
+
+    .about__stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .about__stat {
+      padding: 1.25rem;
+      background: var(--c-bg);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+    }
+
+    .about__stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--c-navy);
+      line-height: 1.1;
+    }
+
+    @media (min-width: 640px) {
+      .about__stat-value {
+        font-size: 1.75rem;
+      }
+    }
+
+    .about__stat-value span {
+      color: var(--c-accent);
+    }
+
+    .about__stat-label {
+      margin-top: .375rem;
+      font-size: .75rem;
+      line-height: 1.4;
+      color: var(--c-text-muted);
+    }
+
+    .field {
+      margin-bottom: .75rem;
+    }
+
+    .field__label {
+      display: block;
+      margin-bottom: .375rem;
+      font-size: .75rem;
+      font-weight: 500;
+      color: var(--c-text-muted);
+    }
+
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      padding: .625rem .875rem;
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-sm);
+      background: var(--c-white);
+      color: var(--c-text);
+      font-family: inherit;
+      font-size: .875rem;
+      outline: none;
+      transition: border-color var(--dur), box-shadow var(--dur);
+    }
+
+    .input:focus,
+    .select:focus,
+    .textarea:focus {
+      border-color: var(--c-blue);
+      box-shadow: 0 0 0 2px rgba(30, 75, 143, .12);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 4.5rem;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75rem;
+      margin-bottom: .75rem;
+    }
+
+    @media (max-width: 480px) {
+      .field-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-note {
+      margin-top: .75rem;
+      font-size: .6875rem;
+      text-align: center;
+      color: var(--c-text-muted);
+    }
+
+    .form-consent {
+      margin-top: .75rem;
+      font-size: .6875rem;
+      line-height: 1.5;
+      text-align: center;
+      color: var(--c-text-muted);
+    }
+
+    .form-consent a {
+      color: var(--c-blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .form-consent a:hover {
+      color: var(--c-accent-dark);
+    }
+
+    .form-result {
+      display: none;
+      margin-top: .875rem;
+      padding: .875rem;
+      border-radius: var(--radius-sm);
+      font-size: .8125rem;
+      line-height: 1.5;
+    }
+
+    .form-result.is-visible {
+      display: block;
+    }
+
+    .form-result--success {
+      background: #E8F5E9;
+      border: 1px solid #A5D6A7;
+      color: #1B5E20;
+    }
+
+    .services {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .services {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service {
+      position: relative;
+      padding: 1.5rem;
+      background: var(--c-white);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      transition: border-color var(--dur), box-shadow var(--dur);
+      overflow: hidden;
+    }
+
+    .service::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.06;
+      pointer-events: none;
+    }
+
+    .service:hover {
+      border-color: var(--c-accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .service:nth-child(1)::after {
+      background-image: url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=600&q=80');
+    }
+
+    .service:nth-child(2)::after {
+      background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80');
+    }
+
+    .service:nth-child(3)::after {
+      background-image: url('https://images.pexels.com/photos/27831374/pexels-photo-27831374.jpeg?auto=compress&cs=tinysrgb&w=600');
+    }
+
+    .service:nth-child(4)::after {
+      background-image: url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=600&q=80');
+    }
+
+    .service:nth-child(5)::after {
+      background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=600&q=80');
+    }
+
+    .service:nth-child(6)::after {
+      background-image: url('https://images.pexels.com/photos/35525533/pexels-photo-35525533.jpeg?auto=compress&cs=tinysrgb&w=600');
+    }
+
+    .service__icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 1rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 122, 0, .08);
+      color: var(--c-accent-dark);
+      position: relative;
+      z-index: 1;
+    }
+
+    .service__icon svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .service__title {
+      position: relative;
+      z-index: 1;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--c-navy);
+    }
+
+    .service__text {
+      position: relative;
+      z-index: 1;
+      margin-top: .375rem;
+      font-size: .8125rem;
+      line-height: 1.6;
+      color: var(--c-text-muted);
+    }
+
+    .services__note {
+      margin-top: 1.75rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(255, 122, 0, .05);
+      border: 1px solid rgba(255, 122, 0, .2);
+      border-left: 3px solid var(--c-accent);
+      border-radius: var(--radius-md);
+      font-size: .875rem;
+      line-height: 1.65;
+      color: var(--c-text);
+      max-width: 56rem;
+    }
+
+    .services__note strong {
+      color: var(--c-navy);
+      font-weight: 600;
+    }
+
+    .steps {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .steps {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .step {
+      position: relative;
+      padding-top: .25rem;
+    }
+
+    .step__num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      margin-bottom: .75rem;
+      border-radius: 50%;
+      background: var(--c-accent);
+      color: var(--c-white);
+      font-size: .8125rem;
+      font-weight: 700;
+    }
+
+    .step__title {
+      font-size: .875rem;
+      font-weight: 700;
+      color: var(--c-white);
+    }
+
+    .step__text {
+      margin-top: .375rem;
+      font-size: .8125rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, .6);
+    }
+
+    .why {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .why {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .why {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .why__item {
+      display: flex;
+      align-items: flex-start;
+      gap: .75rem;
+      padding: 1.25rem;
+      background: var(--c-white);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+    }
+
+    .why__icon {
+      flex-shrink: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(30, 75, 143, .08);
+      color: var(--c-blue);
+      font-size: .75rem;
+      font-weight: 700;
+      margin-top: .1rem;
+    }
+
+    .why__title {
+      font-size: .875rem;
+      font-weight: 700;
+      color: var(--c-navy);
+    }
+
+    .why__text {
+      margin-top: .25rem;
+      font-size: .8125rem;
+      line-height: 1.5;
+      color: var(--c-text-muted);
+    }
+
+    /* ===== GEO ===== */
+    .geo {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .geo {
+        grid-template-columns: 1.15fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+    }
+
+    .geo__map {
+      position: relative;
+      background: linear-gradient(180deg, #F8FAFC 0%, #EDF2F8 100%);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      aspect-ratio: 8 / 5;
+    }
+
+    @media (max-width: 639px) {
+      .geo__map {
+        display: none;
+      }
+    }
+
+    .geo__svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .geo-route {
+      opacity: 0.15;
+      transition: opacity 0.3s ease;
+    }
+
+    .geo-route.is-active {
+      opacity: 1;
+    }
+
+    .geo-node {
+      opacity: 0.3;
+      transition: opacity 0.3s ease;
+    }
+
+    .geo-node.is-active {
+      opacity: 1;
+    }
+
+    .geo__panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .geo__tabs {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .geo__tab {
+      padding: .625rem 1rem;
+      border: 1px solid var(--c-border);
+      background: var(--c-white);
+      border-radius: var(--radius-sm);
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--c-text-muted);
+      transition: background var(--dur), color var(--dur), border-color var(--dur);
+    }
+
+    .geo__tab:hover {
+      color: var(--c-navy);
+      border-color: var(--c-blue);
+    }
+
+    .geo__tab.is-active {
+      background: var(--c-navy);
+      border-color: var(--c-navy);
+      color: var(--c-white);
+    }
+
+    .geo__list {
+      display: none;
+    }
+
+    .geo__list.is-active {
+      display: block;
+    }
+
+    .geo__row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 1rem;
+      align-items: center;
+      padding: .75rem 0;
+      border-bottom: 1px dashed var(--c-border);
+      font-size: .875rem;
+    }
+
+    .geo__row:last-child {
+      border-bottom: none;
+    }
+
+    @media (max-width: 480px) {
+      .geo__row {
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "city time" "transport transport";
+        row-gap: .375rem;
+      }
+
+      .geo__city {
+        grid-area: city;
+      }
+
+      .geo__transport {
+        grid-area: transport;
+      }
+
+      .geo__time {
+        grid-area: time;
+      }
+    }
+
+    .geo__city {
+      font-weight: 500;
+      color: var(--c-navy);
+    }
+
+    .geo__transport {
+      display: inline-flex;
+      align-items: center;
+      gap: .375rem;
+      padding: .1875rem .5rem;
+      background: var(--c-bg);
+      border-radius: 4px;
+      font-size: .6875rem;
+      font-weight: 500;
+      color: var(--c-text-muted);
+      white-space: nowrap;
+    }
+
+    .geo__icon {
+      width: .8125rem;
+      height: .8125rem;
+      flex-shrink: 0;
+    }
+
+    .geo__transport--rail .geo__icon {
+      color: #1E4B8F;
+    }
+
+    .geo__transport--road .geo__icon {
+      color: #FF7A00;
+    }
+
+    .geo__transport--sea .geo__icon {
+      color: #0F766E;
+    }
+
+    .geo__transport--air .geo__icon {
+      color: #7C3AED;
+    }
+
+    .geo__time {
+      font-size: .75rem;
+      color: var(--c-text-muted);
+      white-space: nowrap;
+    }
+
+    .geo__note {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--c-border);
+      font-size: .8125rem;
+      color: var(--c-text-muted);
+      line-height: 1.55;
+    }
+
+    /* CALC */
+    .calc {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .calc {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+    }
+
+    .calc__benefits {
+      margin-top: 1.5rem;
+      display: grid;
+      gap: .75rem;
+    }
+
+    .calc__benefit {
+      display: flex;
+      align-items: flex-start;
+      gap: .625rem;
+      font-size: .875rem;
+      color: var(--c-text-muted);
+    }
+
+    .calc__benefit-icon {
+      flex-shrink: 0;
+      width: 1.25rem;
+      height: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255, 122, 0, .1);
+      color: var(--c-accent-dark);
+      font-size: .625rem;
+      font-weight: 700;
+      margin-top: .15rem;
+    }
+
+    .calc__card {
+      padding: 1.5rem;
+      background: var(--c-white);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+    }
+
+    @media (min-width: 640px) {
+      .calc__card {
+        padding: 2rem;
+      }
+    }
+
+    .faq {
+      max-width: 46rem;
+      margin-inline: auto;
+      display: grid;
+      gap: .5rem;
+    }
+
+    .faq__item {
+      background: var(--c-white);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .faq__summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      list-style: none;
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--c-navy);
+    }
+
+    .faq__summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq__icon {
+      flex-shrink: 0;
+      font-size: 1.125rem;
+      line-height: 1;
+      color: var(--c-accent);
+      transition: transform .2s;
+    }
+
+    .faq__item[open] .faq__icon {
+      transform: rotate(45deg);
+    }
+
+    .faq__text {
+      padding: 0 1.25rem 1rem;
+      font-size: .8125rem;
+      line-height: 1.65;
+      color: var(--c-text-muted);
+    }
+
+    .contacts {
+      display: grid;
+      gap: 2rem;
+    }
+
+    @media (min-width: 1024px) {
+      .contacts {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+      }
+    }
+
+    .contacts__list {
+      margin-top: 1.5rem;
+      display: grid;
+      gap: .75rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: .875rem;
+      padding: .875rem 1rem;
+      background: var(--c-white);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-sm);
+    }
+
+    .contact-item__icon {
+      flex-shrink: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      background: rgba(30, 75, 143, .06);
+      color: var(--c-blue);
+    }
+
+    .contact-item__icon svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .contact-item__label {
+      font-size: .6875rem;
+      color: var(--c-text-muted);
+    }
+
+    .contact-item__value {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--c-navy);
+    }
+
+    .contact-card {
+      padding: 1.5rem;
+      background: var(--c-white);
+      border: 1px solid var(--c-border);
+      border-radius: var(--radius-md);
+    }
+
+    @media (min-width: 640px) {
+      .contact-card {
+        padding: 2rem;
+      }
+    }
+
+    .footer {
+      padding-block: 2.5rem 1.5rem;
+      background: var(--c-navy);
+      color: rgba(255, 255, 255, .6);
+      font-size: .8125rem;
+    }
+
+    .footer__grid {
+      display: grid;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--c-border-dark);
+    }
+
+    @media (min-width: 640px) {
+      .footer__grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer__grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+      }
+    }
+
+    .footer .logo__mark {
+      color: var(--c-white);
+    }
+
+    .footer__brand-text {
+      margin-top: .75rem;
+      max-width: 18rem;
+      line-height: 1.6;
+    }
+
+    .footer__title {
+      margin-bottom: .75rem;
+      font-size: .8125rem;
+      font-weight: 600;
+      color: var(--c-white);
+    }
+
+    .footer__links {
+      display: grid;
+      gap: .5rem;
+    }
+
+    .footer__links a:hover {
+      color: var(--c-accent);
+    }
+
+    .footer__socials {
+      display: flex;
+      gap: .5rem;
+    }
+
+    .footer__social {
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, .06);
+      color: rgba(255, 255, 255, .7);
+      transition: background var(--dur), color var(--dur);
+    }
+
+    .footer__social:hover {
+      background: var(--c-accent);
+      color: var(--c-white);
+    }
+
+    .footer__social svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .footer__bottom {
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem;
+      font-size: .75rem;
+      color: rgba(255, 255, 255, .4);
+    }
+
+    .floating {
+      position: fixed;
+      right: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .floating__btn {
+      width: 2.75rem;
+      height: 2.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: transform var(--dur);
+    }
+
+    .floating__btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .floating__btn--wa {
+      background: #25D366;
+      color: #fff;
+    }
+
+    .floating__btn--tg {
+      background: #229ED9;
+      color: #fff;
+    }
+
+    .floating__btn svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      html {
+        scroll-behavior: auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SVG symbols -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-rail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round">
+      <rect x="4" y="3" width="16" height="16" rx="2" />
+      <path d="M4 11h16M9 7h6M8 17l-2 4M16 17l2 4" />
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8z" />
+      <circle cx="5.5" cy="18.5" r="2.5" />
+      <circle cx="18.5" cy="18.5" r="2.5" />
+    </symbol>
+    <symbol id="i-ship" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M2 21h20M4 21V11l8-4 8 4v10M9 21v-6h6v6M12 3v4" />
+    </symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" />
+    </symbol>
+    <symbol id="i-container" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+      stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="6" width="18" height="12" rx="1" />
+      <path d="M7 6v12M11 6v12M15 6v12M19 6v12" />
+    </symbol>
+  </svg>
+
+  <header class="header">
+    <div class="container">
+      <div class="header__inner">
+        <a href="#" class="logo">
+          <span class="logo__mark">MIJU<span>.</span></span>
+          <span class="logo__descr">logistics</span>
+        </a>
+
+        <nav class="header__nav" aria-label="Навигация">
+          <a href="#about" class="header__nav-link">О компании</a>
+          <a href="#services" class="header__nav-link">Услуги</a>
+          <a href="#process" class="header__nav-link">Как работаем</a>
+          <a href="#geo" class="header__nav-link">География</a>
+          <a href="#calc" class="header__nav-link">Калькулятор</a>
+          <a href="#faq" class="header__nav-link">FAQ</a>
+          <a href="#contacts" class="header__nav-link">Контакты</a>
+        </nav>
+
+        <div class="header__actions">
+          <a href="tel:+375291234567" class="header__phone">+375 29 123-45-67</a>
+          <a href="#calc" class="btn btn--accent btn--sm">Рассчитать</a>
+        </div>
+
+        <button class="header__burger" id="burger" aria-label="Меню" aria-expanded="false">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="header__mobile" id="mobileMenu">
+      <a href="#about" class="header__mobile-link">О компании</a>
+      <a href="#services" class="header__mobile-link">Услуги</a>
+      <a href="#process" class="header__mobile-link">Как работаем</a>
+      <a href="#geo" class="header__mobile-link">География</a>
+      <a href="#calc" class="header__mobile-link">Калькулятор</a>
+      <a href="#faq" class="header__mobile-link">FAQ</a>
+      <a href="#contacts" class="header__mobile-link">Контакты</a>
+      <a href="#calc" class="btn btn--accent btn--block" style="margin-top:.5rem;">Рассчитать доставку</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__bg"></div>
+    <div class="hero__overlay"></div>
+    <div class="container">
+      <div class="hero__inner">
+        <div>
+          <div class="slogan">
+            <svg class="slogan__icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <rect x="1" y="1" width="17" height="17" rx="2" fill="#FF7A00" opacity="0.9" />
+              <rect x="22" y="1" width="17" height="17" rx="2" fill="#FFFFFF" opacity="0.25" />
+              <rect x="1" y="22" width="17" height="17" rx="2" fill="#FFFFFF" opacity="0.4" />
+              <rect x="22" y="22" width="17" height="17" rx="2" fill="#FF7A00" opacity="0.55" />
+            </svg>
+            <span class="slogan__text">Гармония фрагментов</span>
+          </div>
+
+          <h1 class="hero__title">
+            Сборные грузы автотранспортом <span class="hero__title-accent">из Китая в РБ и РФ</span>
+          </h1>
+          <p class="hero__desc">
+            Каждый груз — фрагмент общей картины. Консолидируем партии от разных поставщиков, оформляем таможню и
+            доставляем до двери. Платите только за своё место в контейнере или фуре.
+          </p>
+          <p class="hero__note">
+            <strong>Основной способ — авто.</strong> Ж/д, море и авиа тоже вписываются в общую гармонию: подбираем
+            транспорт под задачу, сроки и бюджет.
+          </p>
+          <div class="hero__actions">
+            <a href="#calc" class="btn btn--accent">Рассчитать доставку</a>
+            <a href="#services" class="btn btn--outline">Условия и услуги</a>
+          </div>
+          <div class="hero__proof">
+            <div class="hero__proof-item"><strong>от 10 кг</strong> — минимальная партия</div>
+            <div class="hero__proof-item"><strong>15–25 дней</strong> — авто, дверь-в-дверь</div>
+            <div class="hero__proof-item"><strong>склады</strong> — по всему Китаю</div>
+          </div>
+        </div>
+
+        <div class="slider" id="slider">
+          <div class="slider__track">
+            <div class="slider__slide is-active">
+              <img class="slider__img"
+                src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1000&q=80"
+                alt="Фура с контейнером на трассе — автодоставка сборных грузов">
+              <div class="slider__caption">
+                <span class="slider__tag">Авто · основной</span>
+                <div class="slider__title">Фура собирает фрагменты в целое</div>
+                <p class="slider__text">Прямые машины из Китая через Забайкальск и Казахстан. Партии от разных
+                  поставщиков едут в одном кузове — как детали одного пазла.</p>
+              </div>
+            </div>
+
+            <div class="slider__slide">
+              <img class="slider__img"
+                src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80"
+                alt="Контейнерный поезд — железнодорожная перевозка">
+              <div class="slider__caption">
+                <span class="slider__tag slider__tag--rail">Ж/д</span>
+                <div class="slider__title">Контейнерный поезд — длинный пазл</div>
+                <p class="slider__text">Десятки платформ с контейнерами выстраиваются в одну линию. Каждый контейнер —
+                  фрагмент, но вместе они образуют мощный поток.</p>
+              </div>
+            </div>
+
+            <div class="slider__slide">
+              <img class="slider__img"
+                src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=1000&q=80"
+                alt="Контейнеровоз в порту — морская перевозка">
+              <div class="slider__caption">
+                <span class="slider__tag slider__tag--sea">Море</span>
+                <div class="slider__title">Тысячи контейнеров — один большой узор</div>
+                <p class="slider__text">На палубе контейнеровоза фрагменты укладываются рядами и ярусами. Издалека это
+                  выглядит как гигантская мозаика.</p>
+              </div>
+            </div>
+
+            <div class="slider__slide">
+              <img class="slider__img"
+                src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1000&q=80"
+                alt="Загрузка груза в самолёт — авиадоставка">
+              <div class="slider__caption">
+                <span class="slider__tag slider__tag--air">Авиа</span>
+                <div class="slider__title">Коробки занимают свои места</div>
+                <p class="slider__text">В грузовом отсеке самолёта каждый фрагмент встаёт точно на своё место. Срочные
+                  партии собираются в единый рейс.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="slider__arrow slider__arrow--prev" id="slidePrev" aria-label="Предыдущий слайд">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button class="slider__arrow slider__arrow--next" id="slideNext" aria-label="Следующий слайд">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div class="slider__dots" id="sliderDots">
+            <button class="slider__dot is-active" data-slide="0" aria-label="Слайд 1"></button>
+            <button class="slider__dot" data-slide="1" aria-label="Слайд 2"></button>
+            <button class="slider__dot" data-slide="2" aria-label="Слайд 3"></button>
+            <button class="slider__dot" data-slide="3" aria-label="Слайд 4"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section--white">
+    <div class="container">
+      <div class="about">
+        <div class="about__text reveal">
+          <span class="section__tag">О компании</span>
+          <h2 class="section__title">Гармония фрагментов в работе</h2>
+
+          <p>
+            <strong>MIJU Logistics — экспедитор, специализирующийся на сборных грузах из Китая автотранспортом в
+              Беларусь и Россию.</strong> Работаем с партиями от 10 кг: принимаем груз на складах в Гуанчжоу, Иу,
+            Шэньчжэне, Шанхае и других городах Китая, консолидируем и отправляем прямыми фурами.
+          </p>
+          <p>
+            Мы называем свою работу гармонией фрагментов: каждая партия — отдельная деталь, а вместе они складываются в
+            целую поставку. Один менеджер ведёт ваш груз от приёмки на складе до выгрузки, таможню оформляют собственные
+            брокеры в РФ и РБ, а тарифы присылаем с разбивкой по статьям — без скрытых доплат.
+          </p>
+          <p>
+            Помимо основного направления, оказываем полный спектр экспедиционных услуг по другим регионам: СНГ, Европа,
+            Турция, Юго-Восточная Азия, Америка. Авто, ж/д, море, авиа и мультимодальные схемы — подбираем транспорт под
+            задачу, сроки и бюджет.
+          </p>
+        </div>
+
+        <div class="about__stats reveal">
+          <div class="about__stat">
+            <div class="about__stat-value">от 10<span> кг</span></div>
+            <div class="about__stat-label">минимальная партия LCL</div>
+          </div>
+          <div class="about__stat">
+            <div class="about__stat-value">15–25<span> дн.</span></div>
+            <div class="about__stat-label">авто, дверь-в-дверь</div>
+          </div>
+          <div class="about__stat">
+            <div class="about__stat-value">4+<span> города</span></div>
+            <div class="about__stat-label">приёма груза в Китае</div>
+          </div>
+          <div class="about__stat">
+            <div class="about__stat-value">2<span> брокера</span></div>
+            <div class="about__stat-label">таможня в РФ и РБ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section section--gray">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">Услуги</span>
+        <h2 class="section__title">Что мы делаем</h2>
+        <p class="section__lead">Полный цикл — от приёмки у поставщика до выгрузки на вашем складе.</p>
+      </div>
+
+      <div class="services">
+        <article class="service reveal">
+          <div class="service__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <h3 class="service__title">Сборные грузы (LCL)</h3>
+          <p class="service__text">Консолидация партий в общий контейнер или фуру. Выгодно от 10 кг — оплата только за
+            свой вес или объём. Основной способ — авто.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon" aria-hidden="true">
+            <svg class="service__icon-svg" aria-hidden="true">
+              <use href="#i-truck" />
+            </svg>
+          </div>
+          <h3 class="service__title">Автодоставка</h3>
+          <p class="service__text">Прямые фуры из Китая через Забайкальск и Казахстан. Быстрее ж/д и без перегрузки на
+            границе — основной формат для LCL.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </div>
+          <h3 class="service__title">Склады по всему Китаю</h3>
+          <p class="service__text">Принимаем груз в Гуанчжоу, Иу, Шэньчжэне, Шанхае и других городах. Консолидируем,
+            проверяем и готовим к отправке.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="service__title">Таможенное оформление</h3>
+          <p class="service__text">Декларирование, сертификация, работа с кодами ТН ВЭД. Свой брокер в РФ и РБ.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon" aria-hidden="true">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </div>
+          <h3 class="service__title">Доставка до двери</h3>
+          <p class="service__text">От склада поставщика в Китае до вашего склада. Один договор, один счёт, один
+            менеджер.</p>
+        </article>
+        <article class="service reveal">
+          <div class="service__icon" aria-hidden="true">
+            <svg class="service__icon-svg" aria-hidden="true">
+              <use href="#i-container" />
+            </svg>
+          </div>
+          <h3 class="service__title">Комплектные грузы (FTL)</h3>
+          <p class="service__text">Выделенный контейнер 20ft или 40ft под ваш товар. Для крупных партий, хрупких и
+            негабаритных грузов.</p>
+        </article>
+      </div>
+
+      <p class="services__note reveal">
+        <strong>Специализируемся на сборных грузах из Китая автотранспортом, но это не единственное
+          направление.</strong> Оказываем полный спектр экспедиционных услуг и по другим регионам: СНГ, Европа, Турция,
+        Юго-Восточная Азия, Америка. Организуем автомобильные, железнодорожные, морские и авиаперевозки, включая
+        мультимодальные схемы — под задачу клиента.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section section--navy">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">Как работаем</span>
+        <h2 class="section__title">5 шагов от заявки до склада</h2>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step__num">1</div>
+          <div class="step__title">Заявка</div>
+          <p class="step__text">Присылаете параметры груза и контакт поставщика</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num">2</div>
+          <div class="step__title">Расчёт</div>
+          <p class="step__text">Готовим смету за 30 минут — с разбивкой по статьям</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num">3</div>
+          <div class="step__title">Приёмка на складе</div>
+          <p class="step__text">Забираем у поставщика, проверяем и маркируем груз</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num">4</div>
+          <div class="step__title">Консолидация</div>
+          <p class="step__text">Объединяем партии и готовим к отправке автотранспортом</p>
+        </div>
+        <div class="step reveal">
+          <div class="step__num">5</div>
+          <div class="step__title">Таможня и доставка</div>
+          <p class="step__text">Оформляем, везём до двери, передаём документы</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section--gray">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">Почему мы</span>
+        <h2 class="section__title">Что получаете с MIJU</h2>
+      </div>
+
+      <div class="why">
+        <div class="why__item reveal">
+          <div class="why__icon">✓</div>
+          <div>
+            <div class="why__title">Фокус на Китае</div>
+            <p class="why__text">Знаем все основные маршруты, терминалы и нюансы оформления по китайскому направлению.
+            </p>
+          </div>
+        </div>
+        <div class="why__item reveal">
+          <div class="why__icon">✓</div>
+          <div>
+            <div class="why__title">Прозрачные тарифы</div>
+            <p class="why__text">Присылаем расчёт с разбивкой: фрахт, склад, оформление, доставка. Без скрытых доплат.
+            </p>
+          </div>
+        </div>
+        <div class="why__item reveal">
+          <div class="why__icon">✓</div>
+          <div>
+            <div class="why__title">Персональный менеджер</div>
+            <p class="why__text">Один человек ведёт ваш груз от заявки до выгрузки. На связи в WhatsApp и Telegram.</p>
+          </div>
+        </div>
+        <div class="why__item reveal">
+          <div class="why__icon">✓</div>
+          <div>
+            <div class="why__title">Склады по всему Китаю</div>
+            <p class="why__text">Принимаем груз в Гуанчжоу, Иу, Шэньчжэне, Шанхае и других городах, консолидируем и
+              отправляем.</p>
+          </div>
+        </div>
+        <div class="why__item reveal">
+          <div class="why__icon">✓</div>
+          <div>
+            <div class="why__title">Работа с малыми партиями</div>
+            <p class="why__text">Берём грузы от 10 кг — удобно для пробных поставок и пополнения склада.</p>
+          </div>
+        </div>
+        <div class="why__item reveal">
+          <div class="why__icon">✓</div>
+          <div>
+            <div class="why__title">Полный спектр услуг</div>
+            <p class="why__text">Помимо Китая — перевозки по СНГ, Европе, Турции и Азии: авто, ж/д, море, авиа.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GEOGRAPHY -->
+  <section id="geo" class="section section--white">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__tag">География</span>
+        <h2 class="section__title">Куда и как возим</h2>
+        <p class="section__lead">Принимаем груз в любом городе Китая, консолидируем и отправляем по выбранному маршруту.
+          Выберите регион — покажем маршруты и сроки.</p>
+      </div>
+
+      <div class="geo reveal">
+        <div class="geo__map">
+          <svg class="geo__svg" viewBox="0 0 800 500" role="img" aria-label="Схема маршрутов из Китая">
+            <defs>
+              <pattern id="geo-dots" width="30" height="30" patternUnits="userSpaceOnUse">
+                <circle cx="1" cy="1" r="1" fill="rgba(15,30,61,0.07)" />
+              </pattern>
+              <linearGradient id="geo-line-by" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF7A00" />
+                <stop offset="100%" stop-color="#CC6200" />
+              </linearGradient>
+              <linearGradient id="geo-line-ru" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1E4B8F" />
+                <stop offset="100%" stop-color="#3B6BB8" />
+              </linearGradient>
+              <linearGradient id="geo-line-other" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0F766E" />
+                <stop offset="100%" stop-color="#14B8A6" />
+              </linearGradient>
+              <filter id="geo-glow">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <rect width="800" height="500" fill="url(#geo-dots)" />
+
+            <g class="geo-route" data-regions="by">
+              <path d="M 640 400 L 400 200 L 350 170 L 290 160 L 200 150 L 110 130" stroke="url(#geo-line-by)"
+                stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <g class="geo-route" data-regions="ru">
+              <path d="M 640 400 L 400 200 L 350 170 L 290 160 L 200 150" stroke="url(#geo-line-ru)" stroke-width="2.5"
+                fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 200 150 L 160 90" stroke="url(#geo-line-ru)" stroke-width="2.5" fill="none"
+                stroke-linecap="round" stroke-linejoin="round" />
+            </g>
+
+            <g class="geo-route" data-regions="other">
+              <path d="M 55 180 Q 80 158 110 130" stroke="url(#geo-line-other)" stroke-width="2.2" fill="none"
+                stroke-dasharray="7 5" stroke-linecap="round" />
+              <path d="M 88 268 Q 92 200 110 130" stroke="url(#geo-line-other)" stroke-width="2.2" fill="none"
+                stroke-dasharray="7 5" stroke-linecap="round" />
+              <path d="M 510 430 Q 300 280 110 130" stroke="url(#geo-line-other)" stroke-width="2.2" fill="none"
+                stroke-dasharray="7 5" stroke-linecap="round" />
+            </g>
+
+            <g class="geo-node" data-regions="by ru other">
+              <circle cx="640" cy="400" r="9" fill="#FF7A00" filter="url(#geo-glow)" />
+              <circle cx="640" cy="400" r="3.5" fill="#fff" />
+              <text x="656" y="405" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="13"
+                font-weight="700">Гуанчжоу</text>
+              <text x="656" y="420" fill="#5A6478" font-family="Inter, sans-serif" font-size="10">склад
+                консолидации</text>
+            </g>
+
+            <g class="geo-node" data-regions="by ru">
+              <circle cx="400" cy="200" r="5" fill="#0F1E3D" />
+              <text x="410" y="196" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11"
+                font-weight="600">Забайкальск</text>
+            </g>
+            <g class="geo-node" data-regions="by ru">
+              <circle cx="350" cy="170" r="4" fill="#1E4B8F" />
+              <text x="360" y="166" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11">Новосибирск</text>
+            </g>
+            <g class="geo-node" data-regions="by ru">
+              <circle cx="290" cy="160" r="4" fill="#1E4B8F" />
+              <text x="300" y="156" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11">Екатеринбург</text>
+            </g>
+            <g class="geo-node" data-regions="by ru">
+              <circle cx="200" cy="150" r="5" fill="#0F1E3D" />
+              <text x="210" y="146" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11"
+                font-weight="600">Москва</text>
+            </g>
+
+            <g class="geo-node" data-regions="ru">
+              <circle cx="160" cy="90" r="4" fill="#1E4B8F" />
+              <text x="170" y="86" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11">Санкт-Петербург</text>
+            </g>
+
+            <g class="geo-node" data-regions="by other">
+              <circle cx="110" cy="130" r="6" fill="#FF7A00" filter="url(#geo-glow)" />
+              <circle cx="110" cy="130" r="2.5" fill="#fff" />
+              <text x="122" y="126" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="12"
+                font-weight="700">Минск</text>
+            </g>
+
+            <g class="geo-node" data-regions="other">
+              <circle cx="55" cy="180" r="4" fill="#0F766E" />
+              <text x="45" y="176" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11"
+                text-anchor="end">Европа</text>
+            </g>
+            <g class="geo-node" data-regions="other">
+              <circle cx="88" cy="268" r="4" fill="#0F766E" />
+              <text x="98" y="272" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11">Турция</text>
+            </g>
+            <g class="geo-node" data-regions="other">
+              <circle cx="510" cy="430" r="4" fill="#0F766E" />
+              <text x="510" y="448" fill="#0F1E3D" font-family="Inter, sans-serif" font-size="11"
+                text-anchor="middle">ЮВА</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="geo__panel">
+          <div class="geo__tabs" role="tablist">
+            <button class="geo__tab is-active" data-region="by" type="button">Беларусь</button>
+            <button class="geo__tab" data-region="ru" type="button">Россия</button>
+            <button class="geo__tab" data-region="other" type="button">Другие регионы</button>
+          </div>
+
+          <div class="geo__list is-active" data-region="by">
+            <div class="geo__row">
+              <span class="geo__city">Минск</span>
+              <span class="geo__transport geo__transport--road">
+                <svg class="geo__icon">
+                  <use href="#i-truck" />
+                </svg> авто
+              </span>
+              <span class="geo__time">15–22 дня</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Брест</span>
+              <span class="geo__transport geo__transport--road">
+                <svg class="geo__icon">
+                  <use href="#i-truck" />
+                </svg> авто
+              </span>
+              <span class="geo__time">17–25 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Гомель</span>
+              <span class="geo__transport geo__transport--road">
+                <svg class="geo__icon">
+                  <use href="#i-truck" />
+                </svg> авто
+              </span>
+              <span class="geo__time">17–25 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Витебск</span>
+              <span class="geo__transport geo__transport--road">
+                <svg class="geo__icon">
+                  <use href="#i-truck" />
+                </svg> авто
+              </span>
+              <span class="geo__time">18–26 дней</span>
+            </div>
+          </div>
+
+          <div class="geo__list" data-region="ru">
+            <div class="geo__row">
+              <span class="geo__city">Москва</span>
+              <span class="geo__transport geo__transport--road">
+                <svg class="geo__icon">
+                  <use href="#i-truck" />
+                </svg> авто
+              </span>
+              <span class="geo__time">15–22 дня</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Санкт-Петербург</span>
+              <span class="geo__transport geo__transport--road">
+                <svg class="geo__icon">
+                  <use href="#i-truck" />
+                </svg> авто
+              </span>
+              <span class="geo__time">17–25 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Екатеринбург</span>
+              <span class="geo__transport geo__transport--rail">
+                <svg class="geo__icon">
+                  <use href="#i-rail" />
+                </svg> ж/д
+              </span>
+              <span class="geo__time">20–28 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Новосибирск</span>
+              <span class="geo__transport geo__transport--rail">
+                <svg class="geo__icon">
+                  <use href="#i-rail" />
+                </svg> ж/д
+              </span>
+              <span class="geo__time">18–26 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Красноярск</span>
+              <span class="geo__transport geo__transport--rail">
+                <svg class="geo__icon">
+                  <use href="#i-rail" />
+                </svg> ж/д
+              </span>
+              <span class="geo__time">20–28 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Владивосток</span>
+              <span class="geo__transport geo__transport--sea">
+                <svg class="geo__icon">
+                  <use href="#i-ship" />
+                </svg> море + ж/д
+              </span>
+              <span class="geo__time">30–45 дней</span>
+            </div>
+          </div>
+
+          <div class="geo__list" data-region="other">
+            <div class="geo__row">
+              <span class="geo__city">Европа → Минск</span>
+              <span class="geo__transport geo__transport--sea">
+                <svg class="geo__icon">
+                  <use href="#i-ship" />
+                </svg> море / ж/д
+              </span>
+              <span class="geo__time">30–45 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Турция → Минск</span>
+              <span class="geo__transport geo__transport--sea">
+                <svg class="geo__icon">
+                  <use href="#i-ship" />
+                </svg> море + авто
+              </span>
+              <span class="geo__time">25–35 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">ЮВА → Минск</span>
+              <span class="geo__transport geo__transport--sea">
+                <svg class="geo__icon">
+                  <use href="#i-ship" />
+                </svg> море
+              </span>
+              <span class="geo__time">30–45 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Америка → Минск</span>
+              <span class="geo__transport geo__transport--sea">
+                <svg class="geo__icon">
+                  <use href="#i-ship" />
+                </svg> море
+              </span>
+              <span class="geo__time">40–55 дней</span>
+            </div>
+            <div class="geo__row">
+              <span class="geo__city">Срочные направления</span>
+              <span class="geo__transport geo__transport--air">
+                <svg class="geo__icon">
+                  <use href="#i-plane" />
+                </svg> авиа
+              </span>
+              <span class="geo__time">5–10 дней</span>
+            </div>
+          </div>
+
+          <p class="geo__note">
+            Есть груз в другом городе? Работаем со всеми региональными терминалами — уточните у менеджера. Сроки указаны
+            от отправки со склада в Китае и зависят от загруженности погранпереходов и сезона.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section id="calc" class="section section--gray">
+    <div class="container">
+      <div class="calc">
+        <div class="reveal">
+          <span class="section__tag">Калькулятор</span>
+          <h2 class="section__title">Рассчитайте доставку</h2>
+          <p class="section__lead">Заполните параметры — покажем предварительную стоимость. Менеджер уточнит детали и
+            пришлёт точную смету.</p>
+          <div class="calc__benefits">
+            <div class="calc__benefit">
+              <div class="calc__benefit-icon">✓</div>
+              <p>Учитываем вес, объём, категорию и удалённость</p>
+            </div>
+            <div class="calc__benefit">
+              <div class="calc__benefit-icon">✓</div>
+              <p>Предложим 2–3 варианта маршрута с разными сроками</p>
+            </div>
+            <div class="calc__benefit">
+              <div class="calc__benefit-icon">✓</div>
+              <p>Разбивка по статьям: фрахт, склад, оформление, доставка</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc__card reveal">
+          <form id="calcForm" novalidate>
+            <div class="field-row">
+              <div>
+                <label class="field__label" for="calc-from">Откуда</label>
+                <select id="calc-from" name="from" class="select">
+                  <option>Гуанчжоу</option>
+                  <option>Иу</option>
+                  <option>Шэньчжэнь</option>
+                  <option>Шанхай</option>
+                </select>
+              </div>
+              <div>
+                <label class="field__label" for="calc-to">Куда</label>
+                <input id="calc-to" name="to" type="text" class="input" placeholder="Минск" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div>
+                <label class="field__label" for="calc-weight">Вес, кг</label>
+                <input id="calc-weight" name="weight" type="number" min="0" class="input" placeholder="500" required>
+              </div>
+              <div>
+                <label class="field__label" for="calc-volume">Объём, м³</label>
+                <input id="calc-volume" name="volume" type="number" min="0" step="0.1" class="input" placeholder="3"
+                  required>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="calc-type">Тип отправки</label>
+              <select id="calc-type" name="type" class="select">
+                <option value="lcl">Сборный груз (LCL, авто)</option>
+                <option value="ftl">Комплектный (FTL)</option>
+                <option value="rail">Ж/д</option>
+                <option value="sea">Море</option>
+                <option value="air">Авиадоставка</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--accent btn--block">Рассчитать стоимость</button>
+            <p class="form-consent">
+              Нажимая кнопку, вы соглашаетесь с
+              <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a>
+              и даёте согласие на обработку данных для обработки вашей заявки.
+            </p>
+            <div class="form-result form-result--success" id="calcResult" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section--white">
+    <div class="container">
+      <div class="section__head section__head--center reveal">
+        <span class="section__tag">FAQ</span>
+        <h2 class="section__title">Частые вопросы</h2>
+      </div>
+
+      <div class="faq">
+        <details class="faq__item reveal">
+          <summary class="faq__summary">Что такое сборный груз и кому он подходит? <span class="faq__icon"
+              aria-hidden="true">+</span></summary>
+          <p class="faq__text">Сборный груз (LCL) — ваша партия едет в одном контейнере или фуре вместе с грузами других
+            клиентов. Вы оплачиваете только свой вес или объём. Подходит для небольших партий от 10 кг, первых поставок
+            и тестирования маршрута.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__summary">Сколько идёт груз из Китая в Минск? <span class="faq__icon"
+              aria-hidden="true">+</span></summary>
+          <p class="faq__text">Автотранспортом — в среднем 15–22 дня от отправки со склада в Китае до вашего склада в
+            Минске. Срок зависит от загруженности погранпереходов и сезона. Ж/д и море — дольше, уточняйте у менеджера.
+          </p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__summary">Работаете только с Китаем? <span class="faq__icon" aria-hidden="true">+</span>
+          </summary>
+          <p class="faq__text">Китай — наше основное направление, но не единственное. Организуем перевозки и по другим
+            регионам: СНГ, Европа, Турция, Юго-Восточная Азия, Америка. Авто, ж/д, море, авиа и мультимодальные схемы.
+          </p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__summary">Где находятся ваши склады в Китае? <span class="faq__icon"
+              aria-hidden="true">+</span></summary>
+          <p class="faq__text">Принимаем груз в Гуанчжоу, Иу, Шэньчжэне, Шанхае и других городах. Консолидируем партии,
+            проверяем и готовим к отправке.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__summary">Какие документы нужны для оформления? <span class="faq__icon"
+              aria-hidden="true">+</span></summary>
+          <p class="faq__text">Базовый пакет: инвойс, упаковочный лист, внешнеторговый контракт, транспортные документы.
+            Полный список зависит от категории товара — подскажем, что запросить у поставщика.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__summary">Почему может измениться срок доставки? <span class="faq__icon"
+              aria-hidden="true">+</span></summary>
+          <p class="faq__text">Основные причины — время на консолидацию, загруженность погранпереходов, расписание линий
+            и сезонные пики. Мы заранее предупреждаем, если видим отклонения по маршруту.</p>
+        </details>
+        <details class="faq__item reveal">
+          <summary class="faq__summary">Страхуете груз? <span class="faq__icon" aria-hidden="true">+</span></summary>
+          <p class="faq__text">Да, предлагаем страхование на полную стоимость на всём пути. Можно также работать с вашим
+            страховщиком.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTS -->
+  <section id="contacts" class="section section--gray">
+    <div class="container">
+      <div class="contacts">
+        <div class="reveal">
+          <span class="section__tag">Контакты</span>
+          <h2 class="section__title">Оставьте заявку</h2>
+          <p class="section__lead">Ответим в течение 15 минут в рабочее время, посчитаем стоимость и предложим маршрут.
+          </p>
+
+          <div class="contacts__list">
+            <a href="tel:+375291234567" class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-item__label">Телефон</div>
+                <div class="contact-item__value">+375 29 123-45-67</div>
+              </div>
+            </a>
+            <a href="mailto:hello@mijulogistics.com" class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-item__label">Email</div>
+                <div class="contact-item__value">hello@mijulogistics.com</div>
+              </div>
+            </a>
+            <div class="contact-item">
+              <div class="contact-item__icon" aria-hidden="true">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"
+                    d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="contact-item__label">Офис</div>
+                <a class="contact-item__value" href="https://maps.app.goo.gl/FiYfidXsC4uqtJiDA" target="_blank"
+                  rel="noopener noreferrer">
+                  Минск, ул. Якубова 82, офис 16 (3 этаж)
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal">
+          <form id="contactForm" novalidate>
+            <div class="field">
+              <label class="field__label" for="contact-name">Имя</label>
+              <input id="contact-name" name="name" type="text" class="input" placeholder="Иван Иванов" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact-phone">Телефон</label>
+              <input id="contact-phone" name="phone" type="tel" class="input" placeholder="+375 (__) ___-__-__"
+                required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="contact-comment">Комментарий</label>
+              <textarea id="contact-comment" name="comment" class="textarea"
+                placeholder="Что за груз, откуда, куда, объём и сроки"></textarea>
+            </div>
+            <button type="submit" class="btn btn--accent btn--block">Отправить заявку</button>
+            <p class="form-consent">
+              Нажимая кнопку, вы соглашаетесь с
+              <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a>
+              и даёте согласие на обработку данных для обработки вашей заявки.
+            </p>
+            <div class="form-result form-result--success" id="contactResult" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <span class="logo__mark" style="font-size:1rem;">MIJU<span style="color:var(--c-accent)">.</span></span>
+          <p class="footer__brand-text">Гармония фрагментов. Сборные грузы автотранспортом из Китая в Беларусь и Россию
+            и полный спектр экспедиционных услуг по другим регионам.</p>
+        </div>
+        <div>
+          <div class="footer__title">Компания</div>
+          <ul class="footer__links">
+            <li><a href="#about">О компании</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#process">Как работаем</a></li>
+            <li><a href="#geo">География</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__title">Контакты</div>
+          <ul class="footer__links">
+            <li><a href="tel:+375291234567">+375 29 123-45-67</a></li>
+            <li><a href="mailto:hello@mijulogistics.com">hello@mijulogistics.com</a></li>
+            <li>Минск, ул. Якубова 82</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer__title">Мессенджеры</div>
+          <div class="footer__socials">
+            <a href="#" class="footer__social" aria-label="WhatsApp">
+              <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+            </a>
+            <a href="#" class="footer__social" aria-label="Telegram">
+              <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026 MIJU Logistics. Все права защищены.</span>
+        <a href="privacy.html">Политика конфиденциальности</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="floating">
+    <a href="#" class="floating__btn floating__btn--wa" aria-label="WhatsApp">
+      <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </a>
+    <a href="#" class="floating__btn floating__btn--tg" aria-label="Telegram">
+      <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    /* Header */
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('is-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(l => l.addEventListener('click', () => {
+      mobileMenu.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }));
+
+    /* SLIDER */
+    const slides = document.querySelectorAll('.slider__slide');
+    const dots = document.querySelectorAll('.slider__dot');
+    const prevBtn = document.getElementById('slidePrev');
+    const nextBtn = document.getElementById('slideNext');
+    let currentSlide = 0;
+    let slideTimer;
+
+    function goToSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
+      currentSlide = index;
+    }
+
+    function nextSlide() {
+      goToSlide((currentSlide + 1) % slides.length);
+    }
+
+    function prevSlide() {
+      goToSlide((currentSlide - 1 + slides.length) % slides.length);
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      slideTimer = setInterval(nextSlide, 5000);
+    }
+
+    function stopAutoPlay() {
+      if (slideTimer) clearInterval(slideTimer);
+    }
+
+    prevBtn.addEventListener('click', () => { prevSlide(); startAutoPlay(); });
+    nextBtn.addEventListener('click', () => { nextSlide(); startAutoPlay(); });
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => { goToSlide(i); startAutoPlay(); });
+    });
+
+    const sliderEl = document.getElementById('slider');
+    sliderEl.addEventListener('mouseenter', stopAutoPlay);
+    sliderEl.addEventListener('mouseleave', startAutoPlay);
+
+    startAutoPlay();
+
+    /* Validation */
+    function validate(form) {
+      let ok = true;
+      form.querySelectorAll('[required]').forEach(el => {
+        const empty = !el.value.trim();
+        el.style.borderColor = empty ? 'var(--c-accent)' : '';
+        if (empty) ok = false;
+      });
+      return ok;
+    }
+
+    /* Calculator */
+    document.getElementById('calcForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!validate(e.target)) return;
+      const form = e.target;
+      const weight = parseFloat(form.weight.value) || 0;
+      const volume = parseFloat(form.volume.value) || 0;
+      const type = form.type.value;
+      const rates = {
+        lcl: { base: 15000, perKg: 20, perM3: 1200 },
+        ftl: { base: 280000, perKg: 2, perM3: 200 },
+        rail: { base: 180000, perKg: 3, perM3: 250 },
+        sea: { base: 120000, perKg: 1.5, perM3: 150 },
+        air: { base: 20000, perKg: 250, perM3: 8000 }
+      };
+      const r = rates[type] || rates.lcl;
+      const price = Math.round(r.base + weight * r.perKg + volume * r.perM3);
+      const labels = { lcl: 'LCL (авто)', ftl: 'FTL', rail: 'Ж/д', sea: 'Море', air: 'Авиа' };
+      const result = document.getElementById('calcResult');
+      result.classList.add('is-visible');
+      result.innerHTML = `<strong>${labels[type]}</strong> · предварительно: <strong>${price.toLocaleString('ru-RU')} ₽</strong><br><span style="font-size:.75rem;opacity:.7">Ориентировочно. Точную смету пришлём после уточнения деталей.</span>`;
+    });
+
+    /* Contact — реальная отправка через PHP */
+    document.getElementById('contactForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const form = e.target;
+      if (!validate(form)) return;
+
+      const result = document.getElementById('contactResult');
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+
+      // Блокируем кнопку на время отправки
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка...';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch('send.php', {
+          method: 'POST',
+          body: formData
+        });
+
+        const text = await response.text();
+
+        result.classList.add('is-visible');
+
+        if (response.ok && text.trim() === 'success') {
+          result.textContent = 'Спасибо! Заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+          result.style.background = '#E8F5E9';
+          result.style.borderColor = '#A5D6A7';
+          result.style.color = '#1B5E20';
+          form.reset();
+        } else {
+          result.textContent = 'Не удалось отправить заявку. Позвоните нам: +375 29 123-45-67';
+          result.style.background = '#FFEBEE';
+          result.style.borderColor = '#FFCDD2';
+          result.style.color = '#B71C1C';
+        }
+      } catch (err) {
+        result.classList.add('is-visible');
+        result.textContent = 'Ошибка сети. Проверьте подключение и попробуйте снова.';
+        result.style.background = '#FFEBEE';
+        result.style.borderColor = '#FFCDD2';
+        result.style.color = '#B71C1C';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+
+    /* GEO tabs */
+    const geoTabs = document.querySelectorAll('.geo__tab');
+    const geoLists = document.querySelectorAll('.geo__list');
+
+    function setGeoRegion(region) {
+      geoTabs.forEach(t => t.classList.toggle('is-active', t.dataset.region === region));
+      geoLists.forEach(l => l.classList.toggle('is-active', l.dataset.region === region));
+      document.querySelectorAll('.geo-route, .geo-node').forEach(el => {
+        const regions = (el.dataset.regions || '').split(' ');
+        el.classList.toggle('is-active', regions.includes(region));
+      });
+    }
+
+    geoTabs.forEach(tab => {
+      tab.addEventListener('click', () => setGeoRegion(tab.dataset.region));
+    });
+
+    setGeoRegion('by');
+
+    /* Reveal */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
